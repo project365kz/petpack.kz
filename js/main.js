@@ -280,6 +280,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Contact Form ---
     const contactForm = document.getElementById('contact-form');
+    const phoneInput = document.getElementById('phone');
+    const nameInput = document.getElementById('name');
+
+    // Phone input mask: +7 (XXX) XXX-XX-XX
+    if (phoneInput) {
+        phoneInput.addEventListener('input', (e) => {
+            let digits = e.target.value.replace(/\D/g, '');
+
+            // If user starts typing 8 or 7, treat as country code
+            if (digits.startsWith('8')) {
+                digits = '7' + digits.slice(1);
+            }
+            if (!digits.startsWith('7') && digits.length > 0) {
+                digits = '7' + digits;
+            }
+
+            let formatted = '';
+            if (digits.length > 0) formatted = '+' + digits[0];
+            if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+            if (digits.length >= 4) formatted += ')';
+            if (digits.length > 4) formatted += ' ' + digits.slice(4, 7);
+            if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+            if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+
+            e.target.value = formatted;
+            clearError(phoneInput, 'phone-error');
+        });
+
+        phoneInput.addEventListener('keydown', (e) => {
+            const digits = phoneInput.value.replace(/\D/g, '');
+            // Allow only: digits, backspace, delete, tab, arrows
+            if (!/^\d$/.test(e.key) && !['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight'].includes(e.key) && !e.ctrlKey) {
+                e.preventDefault();
+            }
+            // Block input if already 11 digits (unless deleting)
+            if (/^\d$/.test(e.key) && digits.length >= 11) {
+                e.preventDefault();
+            }
+        });
+    }
+
+    // Name input: block digits
+    if (nameInput) {
+        nameInput.addEventListener('input', () => {
+            clearError(nameInput, 'name-error');
+        });
+    }
+
+    function showError(input, errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) {
+            errorEl.textContent = message;
+            errorEl.classList.add('visible');
+        }
+        input.classList.add('error');
+    }
+
+    function clearError(input, errorId) {
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) {
+            errorEl.textContent = '';
+            errorEl.classList.remove('visible');
+        }
+        input.classList.remove('error');
+    }
+
+    function validateName(value) {
+        const trimmed = value.trim();
+        if (!trimmed) return 'Введите ваше имя';
+        if (/\d/.test(trimmed)) return 'Имя не должно содержать цифры';
+        if (!/^[a-zA-Zа-яА-ЯёЁіІңҢғҒүҮұҰқҚөӨһҺәӘ\s\-]+$/.test(trimmed)) return 'Имя может содержать только буквы';
+        if (trimmed.length < 2) return 'Имя слишком короткое';
+        return '';
+    }
+
+    function validatePhone(value) {
+        const digits = value.replace(/\D/g, '');
+        if (!digits) return 'Введите номер телефона';
+        if (digits.length < 11) return 'Номер должен содержать 11 цифр';
+        if (!digits.startsWith('7')) return 'Номер должен начинаться с +7';
+        return '';
+    }
+
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -288,8 +371,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const phone = document.getElementById('phone').value;
             const message = document.getElementById('message').value;
 
+            // Validate
+            const nameError = validateName(name);
+            const phoneError = validatePhone(phone);
+
+            if (nameError) {
+                showError(nameInput, 'name-error', nameError);
+            }
+            if (phoneError) {
+                showError(phoneInput, 'phone-error', phoneError);
+            }
+            if (nameError || phoneError) return;
+
             // Create WhatsApp message
-            let whatsappMsg = `Здравствуйте! Меня зовут ${name}.\nМой номер: ${phone}`;
+            let whatsappMsg = `Здравствуйте! Меня зовут ${name.trim()}.\nМой номер: ${phone}`;
             if (message) {
                 whatsappMsg += `\n${message}`;
             }

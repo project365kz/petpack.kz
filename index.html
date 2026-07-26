@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PetPack.kz — Производство упаковочных материалов</title>
     <meta name="description" content="PetPack — производство и продажа упаковочных материалов в Казахстане. Стрейч-плёнка, скотч, термоусадочная плёнка. Более 17 лет опыта.">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#0A0E17">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -39,7 +38,7 @@
                     <path fill="#00b8de" d="M54.5 81.7 l-16 -9.3 -0.3 -6.2 -0.3 -6.1 16.2 9.4 c17.1 9.9 17.3 10 22.9 6.1 1.4 -1.1 3.4 -2.2 9 -5.4 1.4 -0.8 4.3 -2.5 6.5 -3.8 2.2 -1.3 5.4 -3 7.1 -3.8 1.7 -0.8 3.7 -2.2 4.4 -3.2 1.2 -1.4 1.2 -1.8 -0.4 -3 -1.8 -1.3 -1.8 -1.4 0.8 -2.4 1.5 -0.5 3.6 -1.5 4.6 -2 3.3 -1.8 6 2 6 8.3 l0 5.4 -22 12.6 c-12.1 7 -22.1 12.7 -22.2 12.7 -0.2 0 -7.5 -4.2 -16.3 -9.3z"/>
                     <path fill="#ffffff" d="M48.2 119.2 l-22.2 -12.7 0.2 -25.9 0.3 -25.9 21.5 -12.9 c11.8 -7 21.9 -12.8 22.4 -12.8 1.1 0 43.6 24 43.6 24.7 0 0.2 -1.8 1.2 -4.1 2.2 l-4.1 1.8 -17 -9.8 -17 -9.9 -18.2 10.4 -18.1 10.3 -0.3 20.5 -0.2 20.5 17.6 10.2 c9.7 5.5 18 10.1 18.4 10.1 0.4 0 10.2 -5.4 21.8 -12 11.7 -6.6 21.4 -12 21.7 -12 0.3 0 0.5 2.6 0.3 5.7 l-0.3 5.8 -21 12.2 c-11.6 6.7 -21.4 12.2 -22 12.2 -0.5 0 -11 -5.8 -23.3 -12.7z"/>
                 </svg>
-                <span class="nav-logo-text">Pet<span class="accent">Pack</span></span>
+                <span class="nav-logo-text"><span class="accent">Pet</span>Pack</span>
             </a>
             <div class="nav-links" id="nav-links">
                 <a href="#about" class="nav-link">О компании</a>
@@ -246,7 +245,7 @@
                     <div class="advantage-icon">
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                     </div>
-                    <div class="advantage-number">Собственное</div>
+                    <div class="advantage-number"><span class="hide-mobile">Собственное</span><span class="show-mobile">Своё</span></div>
                     <h3>Производство</h3>
                     <p>Работаем без посредников, поэтому лично отвечаем за качество и предлагаем честные цены без лишних наценок</p>
                 </div>
@@ -539,9 +538,11 @@
                         <p>Мы свяжемся с вами в течение 2 часов</p>
                         <div class="form-group">
                             <input type="text" id="name" placeholder="Ваше имя" required>
+                            <span class="form-error" id="name-error"></span>
                         </div>
                         <div class="form-group">
-                            <input type="tel" id="phone" placeholder="Номер телефона" required>
+                            <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+                            <span class="form-error" id="phone-error"></span>
                         </div>
                         <div class="form-group">
                             <textarea id="message" placeholder="Сообщение (необязательно)" rows="3"></textarea>
@@ -567,7 +568,7 @@
                             <path fill="#00b8de" d="M54.5 81.7 l-16 -9.3 -0.3 -6.2 -0.3 -6.1 16.2 9.4 c17.1 9.9 17.3 10 22.9 6.1 1.4 -1.1 3.4 -2.2 9 -5.4 1.4 -0.8 4.3 -2.5 6.5 -3.8 2.2 -1.3 5.4 -3 7.1 -3.8 1.7 -0.8 3.7 -2.2 4.4 -3.2 1.2 -1.4 1.2 -1.8 -0.4 -3 -1.8 -1.3 -1.8 -1.4 0.8 -2.4 1.5 -0.5 3.6 -1.5 4.6 -2 3.3 -1.8 6 2 6 8.3 l0 5.4 -22 12.6 c-12.1 7 -22.1 12.7 -22.2 12.7 -0.2 0 -7.5 -4.2 -16.3 -9.3z"/>
                             <path fill="#ffffff" d="M48.2 119.2 l-22.2 -12.7 0.2 -25.9 0.3 -25.9 21.5 -12.9 c11.8 -7 21.9 -12.8 22.4 -12.8 1.1 0 43.6 24 43.6 24.7 0 0.2 -1.8 1.2 -4.1 2.2 l-4.1 1.8 -17 -9.8 -17 -9.9 -18.2 10.4 -18.1 10.3 -0.3 20.5 -0.2 20.5 17.6 10.2 c9.7 5.5 18 10.1 18.4 10.1 0.4 0 10.2 -5.4 21.8 -12 11.7 -6.6 21.4 -12 21.7 -12 0.3 0 0.5 2.6 0.3 5.7 l-0.3 5.8 -21 12.2 c-11.6 6.7 -21.4 12.2 -22 12.2 -0.5 0 -11 -5.8 -23.3 -12.7z"/>
                         </svg>
-                        <span class="nav-logo-text">Pet<span class="accent">Pack</span></span>
+                        <span class="nav-logo-text"><span class="accent">Pet</span>Pack</span>
                     </div>
                     <p>Стремись к совершенству!</p>
                 </div>
